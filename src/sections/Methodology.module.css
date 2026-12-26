@@ -1,0 +1,350 @@
+.section,
+.staticSection {
+  width: 100%;
+  scroll-margin-top: var(--section-safe-top);
+  border-top: 1px solid rgb(20 19 18 / 0.08);
+  background: #f4f0e8;
+}
+
+.section {
+  height: 255svh;
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  display: flex;
+  min-height: 40rem;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(20rem, 43%) minmax(0, 57%);
+  align-items: stretch;
+  width: min(100%, 108rem);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 clamp(2rem, 3.6vw, 4.25rem);
+}
+
+.textColumn {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(4rem, 7vh, 6.25rem) clamp(2rem, 4vw, 5.5rem) clamp(3rem, 5vh, 4.5rem) 0;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #5a5650;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  text-transform: uppercase;
+  transition: opacity 700ms ease, transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stageViewport {
+  position: relative;
+  height: clamp(11.5rem, 26vh, 15.5rem);
+  margin-top: clamp(2rem, 3.8vh, 3.25rem);
+  overflow: hidden;
+}
+
+.stagePanel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.stagePanel > * {
+  transition:
+    opacity 480ms ease,
+    transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stageActive > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stageActive .stageTitle {
+  transition-delay: 45ms;
+}
+
+.stageActive .stageDescriptor {
+  transition-delay: 90ms;
+}
+
+.stagePast > * {
+  opacity: 0;
+  transform: translateY(-115%);
+}
+
+.stageFuture > * {
+  opacity: 0;
+  transform: translateY(115%);
+}
+
+.stageNumber {
+  margin: 0;
+  color: #5a5650;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.stageTitle {
+  margin: 1.15rem 0 0;
+  color: #141312;
+  font-family: var(--font-instrument-sans), sans-serif;
+  font-size: clamp(3.8rem, 6vw, 5.8rem);
+  font-weight: 700;
+  letter-spacing: -0.075em;
+  line-height: 0.82;
+  text-transform: uppercase;
+}
+
+.stageDescriptor {
+  max-width: 27ch;
+  margin: 1.65rem 0 0;
+  color: #5a5650;
+  font-size: clamp(1rem, 1.25vw, 1.18rem);
+  line-height: 1.55;
+}
+
+.stageNavigation {
+  width: min(100%, 29rem);
+  margin: clamp(1.5rem, 3vh, 2.75rem) 0 0;
+  padding: 0;
+  list-style: none;
+  transition: opacity 700ms ease, transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stageNavigation li + li {
+  margin-top: 0.35rem;
+}
+
+.stageButton {
+  display: grid;
+  grid-template-columns: 2.1rem 2rem minmax(0, 1fr);
+  gap: 0.7rem;
+  align-items: center;
+  width: 100%;
+  min-height: 2.8rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #8c867d;
+  text-align: left;
+  cursor: pointer;
+}
+
+.stageButton:focus-visible {
+  outline: 1px solid rgb(20 19 18 / 0.55);
+  outline-offset: 4px;
+}
+
+.navNumber {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.navRule {
+  display: block;
+  width: 1.1rem;
+  height: 1px;
+  background: currentColor;
+  transform-origin: left;
+  transition: width 650ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.navTitle {
+  font-family: var(--font-instrument-sans), sans-serif;
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  text-transform: uppercase;
+  transition: color 400ms ease, transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stageButton:hover,
+.stageButtonActive {
+  color: #141312;
+}
+
+.stageButtonActive .navRule {
+  width: 2rem;
+}
+
+.stageButtonActive .navTitle {
+  transform: translateX(0.25rem);
+}
+
+.sceneColumn,
+.staticScene {
+  position: relative;
+  align-self: center;
+  width: 100%;
+  height: clamp(32rem, 76svh, 47rem);
+  overflow: hidden;
+  background: #ede8df;
+  transition: opacity 900ms ease, transform 1200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.section[data-entered="false"] .eyebrow,
+.section[data-entered="false"] .stageNavigation {
+  opacity: 0;
+  transform: translateY(0.9rem);
+}
+
+.section[data-entered="false"] .sceneColumn {
+  opacity: 0;
+  transform: translateY(1.1rem);
+}
+
+.section[data-entered="false"] .stageActive > * {
+  opacity: 0;
+  transform: translateY(1.2rem);
+}
+
+.staticSection {
+  padding: clamp(5.5rem, 9vw, 9rem) 0 clamp(6rem, 10vw, 10rem);
+}
+
+.staticInner {
+  width: min(100% - 3rem, 92rem);
+  margin: 0 auto;
+}
+
+.staticGrid {
+  display: grid;
+  grid-template-columns: minmax(18rem, 0.78fr) minmax(0, 1.22fr);
+  gap: clamp(3rem, 6vw, 7rem);
+  align-items: center;
+  margin-top: 2rem;
+}
+
+.staticHeading {
+  max-width: 9ch;
+  margin: 0;
+  color: #141312;
+  font-family: var(--font-instrument-sans), sans-serif;
+  font-size: clamp(3.5rem, 5.6vw, 6rem);
+  font-weight: 700;
+  letter-spacing: -0.07em;
+  line-height: 0.88;
+  text-transform: uppercase;
+}
+
+.staticStages {
+  margin: clamp(2.5rem, 5vw, 4.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.staticStage {
+  padding: 1.2rem 0;
+  border-top: 1px solid rgb(20 19 18 / 0.14);
+}
+
+.staticStage h3 {
+  margin: 0.75rem 0 0;
+  color: #141312;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.staticStage > p:last-child {
+  max-width: 34ch;
+  margin: 0.55rem 0 0;
+  color: #5a5650;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 1100px) {
+  .layout {
+    grid-template-columns: minmax(19rem, 41%) minmax(0, 59%);
+    padding-right: 2rem;
+    padding-left: 2rem;
+  }
+
+  .textColumn {
+    padding-right: 2rem;
+  }
+
+  .stageTitle {
+    font-size: clamp(3.7rem, 6.8vw, 5.5rem);
+  }
+
+  .sceneColumn {
+    height: 70svh;
+  }
+}
+
+@media (max-width: 767px) {
+  .staticSection {
+    padding: 5rem 0 6rem;
+  }
+
+  .staticInner {
+    width: min(100% - 2.5rem, 42rem);
+  }
+
+  .staticGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    align-items: stretch;
+    margin-top: 1.8rem;
+  }
+
+  .staticContent {
+    display: contents;
+  }
+
+  .staticHeading {
+    order: 1;
+    max-width: 8ch;
+    font-size: clamp(3rem, 14vw, 4.8rem);
+  }
+
+  .staticScene {
+    order: 2;
+    height: clamp(22rem, 112vw, 31rem);
+    margin-top: 2.75rem;
+  }
+
+  .staticStages {
+    order: 3;
+    margin-top: 2.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eyebrow,
+  .stagePanel > *,
+  .stageNavigation,
+  .stageButton,
+  .navRule,
+  .navTitle,
+  .sceneColumn,
+  .staticScene {
+    transition: none !important;
+  }
+}
